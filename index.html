@@ -9,7 +9,8 @@
 <meta property="og:description" content="AI and data pipelines, LLM retrieval, NLP and computer vision. Cairo, Egypt.">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/87129311?v=4&s=600">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='black'/><path fill='%23f2333a' d='M1 1h1v6H1zM6 1h1v6H6zM2 2h1v1H2zM5 2h1v1H5zM3 3h2v1H3z'/></svg>">
+<link rel="icon" type="image/jpeg" href="https://avatars.githubusercontent.com/u/87129311?v=4&s=96">
+<link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/87129311?v=4&s=180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,7 +67,10 @@ img{display:block;max-width:100%}
 .role{font:700 clamp(22px,2.6vw,34px)/1.05 var(--display);text-transform:uppercase;color:var(--red);margin:18px 0 18px}
 .lede{max-width:46ch;color:#d6cec9;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.where{margin-top:26px;color:var(--ash);font-size:14px}
+.where{margin-top:14px;color:var(--ash);font-size:14px}
+.quick{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:22px 0 0;padding:0;font-size:15px}
+.quick a{color:#d6cec9;text-decoration:none;border-bottom:1px solid var(--red-deep)}
+.quick a:hover{color:var(--bone);border-color:var(--red)}
 .stats{text-shadow:0 2px 18px #000,0 0 4px #000;justify-self:end;align-self:center;display:grid;gap:22px;text-align:right;list-style:none;margin:0;padding:0}
 .stats b{display:block;font:900 clamp(40px,4.6vw,64px)/.9 var(--display);color:var(--bone)}
 .stats b i{font-style:normal;color:var(--red)}
@@ -150,15 +154,81 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}
 .edu p{margin:6px 0 0;color:#cfc6c1;font-size:15px}
 
 /* contact */
-.contact{border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
-.contact h2{font:900 clamp(64px,12vw,180px)/.84 var(--display);text-transform:uppercase;margin:0}
+.contact{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:48px;align-items:end}
+.contact h2{font:900 clamp(56px,9vw,150px)/.84 var(--display);text-transform:uppercase;margin:0}
 .contact h2 span{color:var(--red)}
 .links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .links a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .links a:hover b{color:var(--red)}
 .links b{font:700 26px/1 var(--display);text-transform:uppercase}
-.links span{color:var(--ash);font-size:15px;align-self:center;overflow-wrap:anywhere;text-align:right}
+.links span{color:var(--ash);font-size:15px;align-self:center;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
+/* how it works: animated explainers */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.exp{margin:0;background:var(--ink);padding:22px 22px 26px;display:flex;flex-direction:column;gap:16px}
+.exp svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.exp figcaption{color:#cfc6c1;font-size:15px;max-width:60ch}
+.exp figcaption b{display:block;font:700 26px/1.1 var(--display);text-transform:uppercase;color:var(--bone);margin-bottom:6px}
+.exp text{fill:var(--bone)}
+.node rect,.node ellipse,.node path{fill:none;stroke:var(--ash);stroke-width:2}
+.node text{font:600 13px var(--mono);text-anchor:middle;fill:var(--ash)}
+.n3 path{stroke:#4a3c3c}
+.n4 circle{fill:var(--ash)}
+.lbl text{font-size:14px;text-anchor:middle;fill:var(--ash)}
+.pk *{fill:var(--red)}
+.p1{animation:p1 6s linear infinite}.p2{animation:p2 6s linear infinite}.p3{animation:p3 6s linear infinite}.p4{animation:p4 6s linear infinite}
+@keyframes p1{0%{transform:translateX(0);opacity:0}4%{opacity:1}22%{transform:translateX(100px);opacity:1}25%,100%{transform:translateX(100px);opacity:0}}
+@keyframes p2{0%,24%{transform:translateX(0);opacity:0}27%{opacity:1}47%{transform:translateX(100px);opacity:1}50%,100%{transform:translateX(100px);opacity:0}}
+@keyframes p3{0%,49%{transform:translateX(0);opacity:0}52%{opacity:1}72%{transform:translateX(100px);opacity:1}75%,100%{transform:translateX(100px);opacity:0}}
+@keyframes p4{0%,74%{transform:translateX(0);opacity:0}77%{opacity:1}92%{transform:translateX(85px);opacity:1}95%,100%{transform:translateX(85px);opacity:0}}
+.node{animation:glow 6s linear infinite}
+.n1{animation-delay:-5.9s}.n2{animation-delay:1.4s}.n3{animation-delay:2.9s}.n4{animation-delay:4.4s}.n5{animation-delay:5.6s}
+@keyframes glow{0%,12%,100%{filter:none}3%{filter:drop-shadow(0 0 6px var(--red))}}
+.node.n5 *{stroke:var(--red)}
+
+.row{font-size:14px;fill:var(--ash)!important}
+.cells rect{fill:var(--red);animation:cell 6s linear infinite;animation-delay:calc(var(--i) * .07s)}
+@keyframes cell{0%{opacity:.12}6%,80%{opacity:1}92%,100%{opacity:.12}}
+.idx rect{fill:none;stroke:var(--line);stroke-width:2}
+.idx text{font:400 12px var(--mono);fill:var(--ash)}
+.idx .hit{fill:var(--bone);animation:hit 6s linear infinite}
+@keyframes hit{0%,20%{fill:var(--ash)}28%,85%{fill:var(--red)}95%{fill:var(--ash)}}
+.arrow{fill:none;stroke:var(--red);stroke-width:2}
+.big2{font:900 30px var(--display);fill:var(--red)!important;text-transform:uppercase}
+
+.code{fill:#0a0909;stroke:var(--line);stroke-width:2}
+.tag{font:500 12px var(--mono);fill:var(--red)!important}
+.src{font:400 13px var(--mono);white-space:pre}
+.src .k{fill:var(--red)}.src .s{fill:#e8b9a8}
+.v1{animation:va 8s linear infinite}.v2{opacity:0;animation:vb 8s linear infinite}
+@keyframes va{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+@keyframes vb{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+.st rect{fill:none;stroke:var(--ash);stroke-width:2}
+.st text{font:500 13px var(--mono);text-anchor:middle;fill:var(--ash)}
+.st{animation:stg 4s linear infinite}.s2{animation-delay:.6s}.s3{animation-delay:1.2s}
+@keyframes stg{0%,30%,100%{opacity:.5}8%,22%{opacity:1;filter:drop-shadow(0 0 5px var(--red))}}
+.wire{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:4 4;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-8}}
+.out{fill:none;stroke:var(--red);stroke-width:2}
+.outt{font:400 11.5px var(--mono);animation:outp 4s linear infinite}
+@keyframes outp{0%,40%{opacity:.15}50%,95%{opacity:1}100%{opacity:.15}}
+.note{font-size:13px;fill:var(--ash)!important}
+
+.pitch{fill:#0f1a12;stroke:var(--ash);stroke-width:2}
+.pline{fill:none;stroke:#3b4a3e;stroke-width:1.5}
+.map{fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 5;opacity:.7;animation:dash 1.2s linear infinite}
+.lab{font:500 13px var(--mono);text-anchor:middle;fill:var(--ash)!important}
+.pl circle{fill:var(--bone)}
+.pl .ball{fill:var(--red)}
+.a{animation:pa 7s ease-in-out infinite}.b{animation:pb 7s ease-in-out infinite}.c{animation:pc 7s ease-in-out infinite}
+.a2{animation:pa2 7s ease-in-out infinite}.b2{animation:pb2 7s ease-in-out infinite}.c2{animation:pc2 7s ease-in-out infinite}
+@keyframes pa{0%,100%{transform:translate(95px,180px)}50%{transform:translate(150px,120px)}}
+@keyframes pa2{0%,100%{transform:translate(330px,190px)}50%{transform:translate(400px,120px)}}
+@keyframes pb{0%,100%{transform:translate(180px,95px)}50%{transform:translate(110px,150px)}}
+@keyframes pb2{0%,100%{transform:translate(460px,80px)}50%{transform:translate(360px,155px)}}
+@keyframes pc{0%,100%{transform:translate(120px,150px)}50%{transform:translate(170px,180px)}}
+@keyframes pc2{0%,100%{transform:translate(355px,150px)}50%{transform:translate(420px,185px)}}
+@media (prefers-reduced-motion:reduce){.how *{animation:none!important}.v2{opacity:0}.pk{opacity:0}}
 footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -171,7 +241,9 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
     <li><a href="#work">Work</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#story">Story</a></li>
+    <li><a href="#how">How it works</a></li>
     <li><a href="#orgs">Organizations</a></li>
+    <li><a href="Mahmoud_Hany_CV.pdf" download>CV</a></li>
   </ul>
   <a class="btn" href="#contact">Get in touch</a>
 </nav>
@@ -186,8 +258,14 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
     <p class="lede">I build the systems that turn messy documents, video and speech into something AI can use: legal retrieval at Syntheia, Arabic chatbots for 50,000+ users, football vision, and a programming language you can write in Franco Arabic.</p>
     <div class="cta">
       <a class="btn" href="#work">See my work</a>
-      <a class="btn ghost" href="https://github.com/MahmoudHanyFathalla">GitHub profile</a>
+      <a class="btn ghost" href="Mahmoud_Hany_CV.pdf" download>Download CV</a>
     </div>
+    <ul class="quick" aria-label="Contact">
+      <li><a href="mailto:mahmoudhanyfathalla@gmail.com">Gmail</a></li>
+      <li><a href="tel:+201027970502">+20 102 797 0502</a></li>
+      <li><a href="https://github.com/MahmoudHanyFathalla">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mahmoud-hany-fathalla-6b1690219/">LinkedIn</a></li>
+    </ul>
     <p class="where">Cairo, Egypt. Software engineer at Syntheia.</p>
   </div>
   <ul class="stats">
@@ -225,6 +303,109 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
       <p class="big">17×</p>
       <p>fewer input tokens for near full-context answers.</p>
     </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="head">
+    <h2>How it works</h2>
+    <p>Four of my projects, each shown as a short animation of what happens inside.</p>
+  </div>
+  <div class="how">
+
+    <figure class="exp">
+      <svg viewBox="0 0 520 260" role="img" aria-labelledby="h1t">
+        <title id="h1t">A scanned contract goes through OCR, is split into clause chunks, turned into embeddings and stored in pgvector for search.</title>
+        <path d="M55 120H465" stroke="#2a2525" stroke-width="2" stroke-dasharray="4 6" class="flow"/>
+        <g class="node n1"><rect x="30" y="92" width="50" height="58" rx="2"/><path d="M38 104h34M38 114h28M38 124h34M38 134h20"/></g>
+        <g class="node n2"><rect x="135" y="95" width="50" height="50"/><text x="160" y="125">OCR</text></g>
+        <g class="node n3"><rect x="245" y="95" width="50" height="50"/><path d="M253 107h34M253 119h34M253 131h34" stroke-width="5"/></g>
+        <g class="node n4"><rect x="355" y="95" width="50" height="50"/><circle cx="368" cy="110" r="3"/><circle cx="380" cy="126" r="3"/><circle cx="394" cy="112" r="3"/><circle cx="372" cy="134" r="3"/><circle cx="392" cy="132" r="3"/></g>
+        <g class="node n5"><ellipse cx="465" cy="100" rx="26" ry="8"/><path d="M439 100v40c0 4.4 11.6 8 26 8s26-3.6 26-8v-40"/><path d="M439 120c0 4.4 11.6 8 26 8s26-3.6 26-8"/></g>
+        <g class="pk p1"><rect x="48" y="112" width="14" height="18" rx="1"/></g>
+        <g class="pk p2"><rect x="155" y="107" width="14" height="5"/><rect x="155" y="115" width="14" height="5"/><rect x="155" y="123" width="14" height="5"/></g>
+        <g class="pk p3"><circle cx="270" cy="112" r="3.5"/><circle cx="270" cy="120" r="3.5"/><circle cx="270" cy="128" r="3.5"/></g>
+        <g class="pk p4"><circle cx="380" cy="120" r="5"/></g>
+        <g class="lbl">
+          <text x="55" y="182">Scanned</text><text x="55" y="198">contract</text>
+          <text x="160" y="182">DocTR</text><text x="160" y="198">reads the text</text>
+          <text x="270" y="182">Split into</text><text x="270" y="198">clauses</text>
+          <text x="380" y="182">Turned into</text><text x="380" y="198">embeddings</text>
+          <text x="465" y="182">pgvector</text><text x="465" y="198">search</text>
+        </g>
+      </svg>
+      <figcaption><b>Legal document ingestion</b> At Syntheia I built the pipeline that turns 30k+ scanned legal documents into clause-level chunks that AI can search.</figcaption>
+    </figure>
+
+    <figure class="exp">
+      <svg viewBox="0 0 520 260" role="img" aria-labelledby="h2t">
+        <title id="h2t">Inject sends every token of the contract to the model. Navigate reads a clause index and opens only the clauses it needs, about one seventeenth of the tokens.</title>
+        <text class="row" x="22" y="40">Inject: the whole contract goes into the prompt</text>
+        <g class="cells inj" id="injCells"></g>
+        <text class="row" x="22" y="140">Navigate: read the index, open only what's needed</text>
+        <g class="idx">
+          <rect x="22" y="154" width="150" height="66" rx="2"/>
+          <text x="32" y="172">1. Definitions</text><text x="32" y="188" class="hit">7. Change of control</text><text x="32" y="204">9. Termination</text>
+          <path class="arrow" d="M182 184h26l-6-5m6 5l-6 5"/>
+        </g>
+        <g class="cells nav" id="navCells"></g>
+        <text class="big2" x="498" y="232" text-anchor="end">17× fewer tokens</text>
+      </svg>
+      <figcaption><b>Inject or Navigate?</b> My arXiv paper: letting the model navigate a clause index gives answers close to full-context quality with 17× fewer input tokens.</figcaption>
+    </figure>
+
+    <figure class="exp">
+      <svg viewBox="0 0 520 260" role="img" aria-labelledby="h3t">
+        <title id="h3t">The same Flex program written in Franco Arabic and in C style goes through tokenize, parse and interpret, and prints the same output.</title>
+        <rect x="20" y="30" width="258" height="150" rx="2" class="code"/>
+        <g class="v v1">
+          <text class="tag" x="34" y="52">Franco Arabic</text>
+          <text class="src" x="34" y="84"><tspan class="k">rakm</tspan> x = 5</text>
+          <text class="src" x="34" y="106"><tspan class="k">lw</tspan> x &gt; 3 {</text>
+          <text class="src" x="34" y="128">  <tspan class="k">etb3</tspan>(<tspan class="s">"x is greater than 3"</tspan>)</text>
+          <text class="src" x="34" y="150">}</text>
+        </g>
+        <g class="v v2">
+          <text class="tag" x="34" y="52">C style</text>
+          <text class="src" x="34" y="84"><tspan class="k">int</tspan> x = 5</text>
+          <text class="src" x="34" y="106"><tspan class="k">if</tspan> (x &gt; 3) {</text>
+          <text class="src" x="34" y="128">  <tspan class="k">printf</tspan>(<tspan class="s">"x is greater than 3"</tspan>)</text>
+          <text class="src" x="34" y="150">}</text>
+        </g>
+        <g class="stages">
+          <g class="st s1"><rect x="300" y="36" width="96" height="30"/><text x="348" y="56">tokenize</text></g>
+          <g class="st s2"><rect x="300" y="90" width="96" height="30"/><text x="348" y="110">parse</text></g>
+          <g class="st s3"><rect x="300" y="144" width="96" height="30"/><text x="348" y="164">interpret</text></g>
+          <path d="M278 105h18M348 66v20M348 120v20M396 159h20" class="wire"/>
+        </g>
+        <rect x="416" y="138" width="100" height="42" rx="2" class="out"/>
+        <text class="outt" x="424" y="156">x is greater</text><text class="outt" x="424" y="172">than 3</text>
+        <text class="note" x="20" y="214">Same program, same output, whichever style you write in.</text>
+      </svg>
+      <figcaption><b>Flex</b> The language I co-created for my graduation project. Beginners write in Franco Arabic, English or C style, and the interpreter understands all three.</figcaption>
+    </figure>
+
+    <figure class="exp">
+      <svg viewBox="0 0 520 260" role="img" aria-labelledby="h4t">
+        <title id="h4t">Players seen in the angled broadcast view are mapped onto a flat 2D view of the pitch.</title>
+        <path d="M70 70H200L240 210H30Z" class="pitch"/>
+        <path d="M135 70V210M85 110h100M60 170h150" class="pline" />
+        <path d="M290 60H490V210H290Z" class="pitch"/>
+        <path d="M390 60V210M290 100h200M290 170h200" class="pline"/>
+        <path d="M70 70L290 60M200 70L490 60M240 210L490 210M30 210L290 210" class="map"/>
+        <g class="pl a"><circle cx="0" cy="0" r="5"/></g>
+        <g class="pl b"><circle cx="0" cy="0" r="5"/></g>
+        <g class="pl c"><circle cx="0" cy="0" r="5" class="ball"/></g>
+        <g class="pl a2"><circle cx="0" cy="0" r="6"/></g>
+        <g class="pl b2"><circle cx="0" cy="0" r="6"/></g>
+        <g class="pl c2"><circle cx="0" cy="0" r="6" class="ball"/></g>
+        <text class="lab" x="135" y="44">Broadcast camera</text>
+        <text class="lab" x="390" y="44">2D pitch</text>
+        <text class="note" x="20" y="244">Pitch lines anchor the camera's position, so every player lands on the map.</text>
+      </svg>
+      <figcaption><b>Football camera tool</b> A Qt and OpenCV desktop app from my KORA STATS work that maps broadcast footage onto a 2D view of the pitch.</figcaption>
+    </figure>
+
   </div>
 </section>
 
@@ -301,9 +482,11 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
 <section class="contact" id="contact">
   <h2>Let's build<br>something<span>.</span></h2>
   <ul class="links">
-    <li><a href="mailto:mahmoudhanyfathalla@gmail.com"><b>Email</b><span>mahmoudhanyfathalla@gmail.com</span></a></li>
+    <li><a href="mailto:mahmoudhanyfathalla@gmail.com"><b>Gmail</b><span>mahmoudhanyfathalla@gmail.com</span></a></li>
+    <li><a href="tel:+201027970502"><b>Phone</b><span>+20 102 797 0502</span></a></li>
     <li><a href="https://www.linkedin.com/in/mahmoud-hany-fathalla-6b1690219/"><b>LinkedIn</b><span>mahmoud-hany-fathalla</span></a></li>
     <li><a href="https://github.com/MahmoudHanyFathalla"><b>GitHub</b><span>MahmoudHanyFathalla</span></a></li>
+    <li><a href="Mahmoud_Hany_CV.pdf" download><b>CV</b><span>Download PDF</span></a></li>
     <li><a href="https://www.instagram.com/mahmoud_hany_tms/"><b>Instagram</b><span>@mahmoud_hany_tms</span></a></li>
   </ul>
 </section>
@@ -387,6 +570,12 @@ document.getElementById("orgList").innerHTML=ORGS.map(([o,d])=>`<a class="org" h
 const CORE=["Python","C++","PyTorch","OpenCV","FastAPI","LangChain","PostgreSQL","pgvector","Docker","Linux","Qt","HuggingFace Transformers"];
 const MORE=["C","TypeScript","Dart","SQL","x86 Assembly","VHDL","TensorFlow","YOLO","Scikit-learn","Haystack","OpenAI API","DocTR","Flutter","React","Django","Redis","MongoDB","ElasticSearch","Kafka","Kubernetes","AWS","Google Cloud","GitHub Actions","Locust"];
 document.getElementById("stackList").innerHTML=CORE.map(s=>`<li class="core">${s}</li>`).join("")+MORE.map(s=>`<li>${s}</li>`).join("");
+
+// token cells for the Inject or Navigate explainer: 34 vs 2
+(()=>{const ns="http://www.w3.org/2000/svg";
+  const mk=(id,n,x0,y)=>{const g=document.getElementById(id);for(let i=0;i<n;i++){const r=document.createElementNS(ns,"rect");r.setAttribute("x",x0+i*14);r.setAttribute("y",y);r.setAttribute("width",12);r.setAttribute("height",34);r.style.setProperty("--i",i);g.appendChild(r)}};
+  mk("injCells",34,22,56);mk("navCells",2,222,166);
+})();
 
 // nav background after scrolling
 const nav=document.getElementById("nav");
