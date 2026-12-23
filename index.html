@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Hany Fathalla, Software Engineer</title>
+<meta name="description" content="Mahmoud Hany Fathalla, software engineer in Cairo. AI and data pipelines, LLM retrieval, NLP and computer vision. Co-creator of the Flex programming language, first author of Inject or Navigate? on arXiv.">
+<meta property="og:title" content="Mahmoud Hany Fathalla, Software Engineer">
+<meta property="og:description" content="AI and data pipelines, LLM retrieval, NLP and computer vision. Cairo, Egypt.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/87129311?v=4&s=600">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='black'/><path fill='%23f2333a' d='M1 1h1v6H1zM6 1h1v6H6zM2 2h1v1H2zM5 2h1v1H5zM3 3h2v1H3z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --ink:#0d0c0c;
+  --panel:#151313;
+  --line:#2a2525;
+  --red:#f2333a;
+  --red-deep:#5a0c10;
+  --bone:#efe9e4;
+  --ash:#9a918d;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--black);color:var(--bone);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#000;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px var(--pad);transition:background .25s}
+.nav.solid{background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:900 26px/1 var(--display);letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--red)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--ash)}
+.nav ul a:hover{color:var(--bone)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid var(--red);background:var(--red);color:#000;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--red)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--bone)}
+.nav .btn{padding:10px 16px}
+@media (max-width:820px){.nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;padding:110px var(--pad) 56px;overflow:hidden;isolation:isolate}
+#matrix{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,#000);z-index:-1;pointer-events:none}
+.portrait{position:absolute;right:clamp(0px,7vw,120px);bottom:0;width:min(46vw,560px);aspect-ratio:4/5;z-index:-1;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 30%,#000 55%,transparent 78%);mask-image:radial-gradient(120% 90% at 50% 30%,#000 55%,transparent 78%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:contrast(1.08) saturate(1.1)}
+.hello{font:500 18px/1 var(--mono);color:var(--red);margin:0 0 14px}
+.hero h1{font:900 clamp(64px,11vw,168px)/.86 var(--display);margin:0;text-transform:uppercase;letter-spacing:-.005em}
+.hero h1 .dot{color:var(--red)}
+.role{font:700 clamp(22px,2.6vw,34px)/1.05 var(--display);text-transform:uppercase;color:var(--red);margin:18px 0 18px}
+.lede{max-width:46ch;color:#d6cec9;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.where{margin-top:26px;color:var(--ash);font-size:14px}
+.stats{justify-self:end;align-self:center;display:grid;gap:22px;text-align:right;list-style:none;margin:0;padding:0}
+.stats b{display:block;font:900 clamp(40px,4.6vw,64px)/.9 var(--display);color:var(--bone)}
+.stats b i{font-style:normal;color:var(--red)}
+.stats span{font-size:14px;color:var(--ash)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:96px;align-items:start}
+  .portrait{position:relative;right:auto;width:78%;max-width:420px;margin:0 auto -30px;order:-1}
+  .stats{justify-self:start;text-align:left;grid-template-columns:repeat(2,1fr);margin-top:36px;width:100%}
+}
+
+/* sections */
+section{padding:clamp(72px,10vw,140px) var(--pad)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.head h2{font:900 clamp(48px,8vw,112px)/.88 var(--display);text-transform:uppercase;margin:0}
+.head p{max-width:40ch;color:var(--ash);margin:0}
+
+/* work */
+.filters{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 28px;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.filters button{all:unset;cursor:pointer;padding:10px 14px 12px;font:500 15px/1 var(--sans);color:var(--ash);border-bottom:2px solid transparent;margin-bottom:-1px}
+.filters button:hover{color:var(--bone)}
+.filters button[aria-pressed=true]{color:var(--bone);border-color:var(--red)}
+.filters button:focus-visible{outline:2px solid var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{position:relative;background:var(--ink);padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:220px;transition:background .2s}
+.card:hover{background:#1b1616}
+.card:hover h3{color:var(--red)}
+.card.feature{grid-column:span 2;min-height:280px;background:linear-gradient(135deg,#2a0a0c,var(--ink) 60%)}
+@media (max-width:680px){.card.feature{grid-column:auto}}
+.card .owner{font:400 13px/1 var(--mono);color:var(--ash)}
+.card h3{font:700 30px/1 var(--display);text-transform:uppercase;margin:0;transition:color .2s;overflow-wrap:anywhere}
+.card.feature h3{font-size:clamp(36px,4vw,54px)}
+.card p{margin:0;color:#cfc6c1;font-size:15px;line-height:1.55}
+.card .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ash)}
+.card .meta .lang::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:6px;vertical-align:1px}
+.count{color:var(--ash);font-size:14px;margin-top:18px}
+
+/* research */
+.research{background:var(--red);color:#000}
+.research .head h2{color:#000}
+.paper{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.paper h3{font:900 clamp(40px,6vw,84px)/.9 var(--display);text-transform:uppercase;margin:0 0 18px}
+.paper p{max-width:56ch;margin:0 0 14px}
+.big{font:900 clamp(110px,18vw,240px)/.8 var(--display);margin:0}
+.big + p{font-weight:600}
+.research .btn{background:#000;border-color:#000;color:var(--bone)}
+.research .btn:hover{background:transparent;color:#000}
+.research .btn.ghost{background:transparent;color:#000;border-color:#000}
+.research .btn.ghost:hover{background:#000;color:var(--bone)}
+@media (max-width:860px){.paper{grid-template-columns:1fr}}
+
+/* story: a git log */
+.log{list-style:none;margin:0;padding:0;font-family:var(--mono);max-width:1040px}
+.log li{display:grid;grid-template-columns:22px 86px 1fr auto;gap:0 18px;align-items:start;position:relative;padding:0 0 30px}
+.log li::before{content:"";position:absolute;left:5px;top:12px;bottom:-6px;width:2px;background:var(--line)}
+.log li:last-child::before{display:none}
+.log .node{width:12px;height:12px;border:2px solid var(--red);background:#000;margin-top:6px;position:relative;z-index:1}
+.log li:first-child .node{background:var(--red)}
+.log .sha{color:var(--ash);font-size:14px;padding-top:2px}
+.log .msg{font-family:var(--sans)}
+.log .msg strong{display:block;font:700 26px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.log .msg em{font-style:normal;color:var(--red)}
+.log .msg p{margin:6px 0 0;color:#cfc6c1;font-size:15px;max-width:64ch}
+.log .when{color:var(--ash);font-size:14px;white-space:nowrap;padding-top:2px}
+@media (max-width:700px){.log li{grid-template-columns:22px 1fr;}.log .sha{display:none}.log .when{grid-column:2;order:-1}}
+
+/* orgs */
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.org{background:var(--ink);padding:22px;text-decoration:none;display:flex;gap:16px;align-items:center}
+.org:hover{background:#1b1616}
+.org img{width:48px;height:48px;background:#222}
+.org b{display:block;font:700 22px/1.1 var(--display);text-transform:uppercase}
+.org span{font-size:14px;color:var(--ash)}
+
+/* stack */
+.stack{display:flex;flex-wrap:wrap;gap:8px 10px;max-width:1100px}
+.stack li{list-style:none;padding:8px 14px;border:1px solid var(--line);font-size:15px}
+.stack li.core{border-color:var(--red);color:var(--bone)}
+.stack{padding:0;margin:0}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:56px;max-width:1100px}
+.edu b{font:700 24px/1.1 var(--display);text-transform:uppercase;display:block}
+.edu p{margin:6px 0 0;color:#cfc6c1;font-size:15px}
+
+/* contact */
+.contact{border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.contact h2{font:900 clamp(64px,12vw,180px)/.84 var(--display);text-transform:uppercase;margin:0}
+.contact h2 span{color:var(--red)}
+.links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.links a:hover b{color:var(--red)}
+.links b{font:700 26px/1 var(--display);text-transform:uppercase}
+.links span{color:var(--ash);font-size:15px;align-self:center;overflow-wrap:anywhere;text-align:right}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="#top">MAHMOUD<span>.</span></a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#orgs">Organizations</a></li>
+  </ul>
+  <a class="btn" href="#contact">Get in touch</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="portrait"><img src="https://avatars.githubusercontent.com/u/87129311?v=4&s=800" alt="Mahmoud Hany Fathalla" width="560" height="700"></div>
+  <div>
+    <p class="hello">Hello, I'm</p>
+    <h1>Mahmoud<br>Hany<span class="dot">.</span></h1>
+    <p class="role">Software engineer<br>AI &amp; data pipelines</p>
+    <p class="lede">I build the systems that turn messy documents, video and speech into something AI can use: legal retrieval at Syntheia, Arabic chatbots for 50,000+ users, football vision, and a programming language you can write in Franco Arabic.</p>
+    <div class="cta">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="https://github.com/MahmoudHanyFathalla">GitHub profile</a>
+    </div>
+    <p class="where">Cairo, Egypt. Software engineer at Syntheia.</p>
+  </div>
+  <ul class="stats">
+    <li><b>4<i>+</i></b><span>years building AI software</span></li>
+    <li><b>50K<i>+</i></b><span>users on deployed chatbots</span></li>
+    <li><b>2.5K<i>+</i></b><span>people using Flex</span></li>
+    <li><b>17<i>×</i></b><span>fewer tokens, my arXiv paper</span></li>
+  </ul>
+</header>
+
+<main>
+<section id="work">
+  <div class="head">
+    <h2>Selected work</h2>
+    <p>Public projects from my GitHub and the organizations I build with. Pick a field to narrow it down.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+</section>
+
+<section class="research" id="research">
+  <div class="head"><h2>Research</h2></div>
+  <div class="paper">
+    <div>
+      <h3>Inject or Navigate?</h3>
+      <p><strong>Token-Efficient Retrieval for LLM Analysis of Transactional Legal Documents.</strong> First author, with the Syntheia engineering team. Published on arXiv, July 2026.</p>
+      <p>Instead of switching to a cheaper model, we changed how a contract is sliced before the model ever sees it. Letting the model navigate a clause-level index gets answers close to full-context quality while sending a fraction of the input.</p>
+      <div class="cta" style="margin-top:24px">
+        <a class="btn" href="https://arxiv.org/abs/2607.05764">Read on arXiv</a>
+        <a class="btn ghost" href="https://github.com/asksyntheia/inject-or-navigate">Dataset and harness</a>
+      </div>
+    </div>
+    <div>
+      <p class="big">17×</p>
+      <p>fewer input tokens for near full-context answers.</p>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="head">
+    <h2>git log</h2>
+    <p>Where I've worked and what I've shipped, newest first.</p>
+  </div>
+  <ol class="log">
+    <li><span class="node"></span><span class="sha">6244291</span>
+      <div class="msg"><strong>Software engineer, <em>Syntheia</em></strong>
+        <p>Legal document ingestion with DocTR OCR and PostgreSQL pgvector for 30k+ documents, a synthetic legal document generator producing 100k+ training layouts for LayoutLMv3 and Donut, an LLM pipeline summarizing 1,000+ customer emails a month, and Locust load tests at 10,000+ concurrent requests.</p></div>
+      <span class="when">Feb 2025 – now</span></li>
+    <li><span class="node"></span><span class="sha">7cfe678</span>
+      <div class="msg"><strong>Published <em>Inject or Navigate?</em> on arXiv</strong>
+        <p>First author. Token-efficient retrieval for transactional legal documents.</p></div>
+      <span class="when">Jul 2026</span></li>
+    <li><span class="node"></span><span class="sha">029211b</span>
+      <div class="msg"><strong>Co-created <em>Flex</em></strong>
+        <p>Graduation project, graded A+. An interpreted language you can write in Franco Arabic, English or C style, with AI error explanations, a VS Code extension and an online compiler. Adopted by 2,500+ users.</p></div>
+      <span class="when">2025</span></li>
+    <li><span class="node"></span><span class="sha">b3e19a0</span>
+      <div class="msg"><strong>AI engineer, <em>NeQabty</em></strong>
+        <p>Arabic RAG chatbots for five professional syndicates, in production for 50,000+ users. Fine-tuned Arabic speech-to-text (Wav2Vec2) and text-to-speech (Tacotron2) at over 92% accuracy, and built a deterministic Arabic CV builder.</p></div>
+      <span class="when">Jul 2024 – Feb 2025</span></li>
+    <li><span class="node"></span><span class="sha">9d40c2e</span>
+      <div class="msg"><strong>Computer vision intern, <em>KORA STATS</em></strong>
+        <p>Player tracking, segmentation and detection models for football, moved from Python to C++ for speed, and shipped as Qt desktop tools.</p></div>
+      <span class="when">Dec 2023 – Jun 2024</span></li>
+    <li><span class="node"></span><span class="sha">8a1f7c3</span>
+      <div class="msg"><strong>4th place, <em>AAST Rally Startups</em></strong>
+        <p>With our startup Mokbel.</p></div>
+      <span class="when">2024</span></li>
+    <li><span class="node"></span><span class="sha">74f4eaa</span>
+      <div class="msg"><strong>Developer and project manager, <em>Qayedny</em></strong>
+        <p>Led the Flutter app for a time-for-services community, with an AWS Amplify and GraphQL backend, at the CREATIVA Innovation Hub.</p></div>
+      <span class="when">2023 – Jan 2024</span></li>
+    <li><span class="node"></span><span class="sha">443b4ef</span>
+      <div class="msg"><strong>Top 10, <em>Dell HackTrick 2023</em></strong>
+        <p>With team Digital Squad, and the best spirit award.</p></div>
+      <span class="when">Mar 2023</span></li>
+    <li><span class="node"></span><span class="sha">2c8e5d1</span>
+      <div class="msg"><strong>AI intern, <em>Sync Intern's</em></strong>
+        <p>Plant disease detection across 38 diseases at 97% accuracy, and a 99% accurate handwritten digit recognizer.</p></div>
+      <span class="when">2023</span></li>
+    <li><span class="node"></span><span class="sha">5c94c8a</span>
+      <div class="msg"><strong>init: joined <em>RobEn</em> and started computer engineering at AAST</strong>
+        <p>AI team work on underwater ROVs and UAVs for MATE and AUVSI SUAS competitions.</p></div>
+      <span class="when">2020 – 2021</span></li>
+  </ol>
+</section>
+
+<section id="orgs">
+  <div class="head">
+    <h2>Organizations</h2>
+    <p>Teams and projects I build with on GitHub.</p>
+  </div>
+  <div class="orgs" id="orgList"></div>
+</section>
+
+<section id="stack">
+  <div class="head">
+    <h2>Toolbox</h2>
+    <p>Red is what I reach for daily.</p>
+  </div>
+  <ul class="stack" id="stackList"></ul>
+  <div class="edu">
+    <div><b>B.Sc. Computer Engineering</b><p>Arab Academy for Science, Technology and Maritime Transport, Cairo. 2020 – 2025.</p></div>
+    <div><b>Algorithms Specialization</b><p>Stanford University Online, 2023.</p></div>
+    <div><b>dooGL on PyPI</b><p>My OpenGL graphics package for Python, with over 1,000 downloads. <code>pip install dooGL</code></p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's build<br>something<span>.</span></h2>
+  <ul class="links">
+    <li><a href="mailto:mahmoudhanyfathalla@gmail.com"><b>Email</b><span>mahmoudhanyfathalla@gmail.com</span></a></li>
+    <li><a href="https://www.linkedin.com/in/mahmoud-hany-fathalla-6b1690219/"><b>LinkedIn</b><span>mahmoud-hany-fathalla</span></a></li>
+    <li><a href="https://github.com/MahmoudHanyFathalla"><b>GitHub</b><span>MahmoudHanyFathalla</span></a></li>
+    <li><a href="https://www.instagram.com/mahmoud_hany_tms/"><b>Instagram</b><span>@mahmoud_hany_tms</span></a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Mahmoud Hany Fathalla</span>
+  <span>Cairo, Egypt</span>
+</footer>
+
+<script>
+const GH="https://github.com/";
+const ME="MahmoudHanyFathalla";
+// [repo, owner, category, language, description, featured]
+const P=[
+ ["Flex","Flex-Language","lang","Python","A programming language you can write in Franco Arabic, English or C style, with AI that explains your errors. VS Code extension and online compiler included.",1],
+ ["inject-or-navigate","asksyntheia","ai","Python","Dataset and evaluation harness for my arXiv paper on token-efficient retrieval over legal documents.",1],
+ ["Advanced-Football-Match-Analysis-System",ME,"cv","Python","Automated football match analysis: detection, tracking and event insight from match footage."],
+ ["Football-Match-Camera-Position-Estimation-Tool",ME,"desktop","C++","Qt app that maps broadcast match footage onto a 2D view of the pitch by estimating camera position."],
+ ["Egyptian-Arabic-CV-Generator-Assistant",ME,"ai","Python","Answer questions out loud and get a professional CV written in Arabic, made for Egyptian job seekers."],
+ ["AI-Assistants-for-Egyptian-Syndicates",ME,"ai","Python","AI assistants for Egypt's professional syndicates, including the engineers' syndicate."],
+ ["dooGL-Python-Package",ME,"lang","Python","An OpenGL graphics library for 2D and 3D shapes in Python. pip install dooGL."],
+ ["Qayedny",ME,"apps","Dart","Flutter app for a community that swaps services using time as the currency instead of money."],
+ ["Energy-Efficiency-Prediction-System",ME,"ai","HTML","Machine learning that predicts the heating load a building needs."],
+ ["AI-Powered-Restaurant-Finder",ME,"ai","Python","A restaurant assistant web app built on retrieval-augmented OpenAI responses."],
+ ["Arabic-Specialized-Assistant-Website",ME,"ai","HTML","Arabic AI assistant on the web, built with FastAPI and the OpenAI API."],
+ ["YOLOv8-Based-Thermometer-and-Human-Detection",ME,"cv","Jupyter","Real-time YOLOv8 detection of thermometers, used thermometers and people."],
+ ["Live-Football-Analysis",ME,"cv","Jupyter","YOLOv5 detection of players, referees and the ball in match video."],
+ ["Word-Detection-Sentence-Gen-with-YOLOv8-Stable-Diffusion",ME,"cv","Python","Detects objects with YOLOv8, writes a sentence about them and illustrates it with Stable Diffusion."],
+ ["Virtual-Mouse-Control",ME,"cv","Python","Control your cursor with hand gestures using MediaPipe and OpenCV."],
+ ["Perspective-Transformation-using-Deep-Learning",ME,"cv","Jupyter","A deep learning model that warps an input image to a target perspective."],
+ ["Image-Encryption-and-Signature",ME,"systems","Python","Image encryption with AES-128 in ECB, CBC, CFB and OFB modes, plus RSA digital signatures."],
+ ["Video-Streaming-System-with-Multi-Client-Support",ME,"systems","Python","Real-time video streaming to many clients with threads and sockets."],
+ ["Assembly-Language-Processing-System",ME,"systems","C","Processes, assembles and links assembly language programs."],
+ ["Multi-threaded-Restaurant-Simulation",ME,"systems","C","A restaurant simulated with POSIX threads, mutexes and semaphores."],
+ ["Data-Engineering",ME,"ai","Jupyter","An ETL project that extracts, transforms and loads data from several sources."],
+ ["NetVision-Desktop-Client",ME,"desktop","CMake","A Qt desktop client that combines networking with image processing."],
+ ["Web-Server-App-with-Qt-Pistache",ME,"desktop","C++","A Qt GUI running a local Pistache HTTP server."],
+ ["VLC-Video-Player",ME,"desktop","C++","A lightweight cross-platform video player built with Qt and libVLC."],
+ ["ProcessDB-Manager",ME,"desktop","C++","Qt desktop app combining SQLite management with running external processes."],
+ ["3D-Car-Battle-Arena-Game",ME,"apps","Python","A 3D multiplayer car battle game in Python, OpenGL and Pygame."],
+ ["Space-Shooter-Game",ME,"apps","Python","A 2D Pygame space shooter with enemies and power-ups."],
+ ["Polynomial-Root-Finding-Program",ME,"systems","C","Finds the roots of polynomials, written in C."],
+ ["Car-parking-system",ME,"systems","VHDL","A college parking system in VHDL with ultrasonic sensors, tickets and fire safety."],
+ ["Bo2loz","RobEn-AAST","robotics","Python","The RobEn AI team's home-made Discord bot."],
+ ["AI-UAVC","RobEn-AAST","robotics","C","RobEn's AI work for the Egypt Unmanned Aerial Vehicle Challenge."],
+ ["AUVSI-SUAS-Communication-system","RobEn-AAST","robotics","Python","Moves data between the UAV and the image recognition system for the AUVSI SUAS competition."],
+ ["shell_controller_2025","RobEn-AAST","robotics","Python","Autonomous car in ROS and CARLA for the Shell competition, from reinforcement learning to classic PID."],
+ ["RedSight","RobEn-AAST","robotics","TypeScript","Marswalk decision-support planner for Gale crater, built at NASA Space Apps 2026 Cairo."],
+ ["3-cameras-GUI",ME,"robotics","Python","Tkinter and OpenCV interface that lets RobEn's ROV pilot see and switch three cameras."],
+ ["vscode_extension","Flex-Language","lang","TypeScript","The Visual Studio Code extension for writing Flex."]
+];
+const CATS=[["all","All"],["ai","AI & NLP"],["cv","Computer vision"],["lang","Languages & packages"],["robotics","Robotics"],["desktop","Qt desktop"],["systems","Systems"],["apps","Apps & games"]];
+const pretty=s=>s.replace(/-/g," ");
+const grid=document.getElementById("grid"),filters=document.getElementById("filters"),count=document.getElementById("count");
+function render(cat){
+  const list=P.filter(p=>cat==="all"||p[2]===cat);
+  grid.innerHTML=list.map(([n,o,c,l,d,f])=>`<a class="card${f&&cat==="all"?" feature":""}" href="${GH}${o}/${n}">
+    <span class="owner">${o===ME?"personal":o}</span>
+    <h3>${pretty(n)}</h3><p>${d}</p>
+    <span class="meta"><span class="lang">${l}</span><span>${CATS.find(x=>x[0]===c)[1]}</span></span></a>`).join("");
+  count.textContent=`Showing ${list.length} of ${P.length} projects. More on GitHub.`;
+  filters.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===cat));
+}
+filters.innerHTML=CATS.map(([k,v])=>`<button type="button" data-cat="${k}">${v}</button>`).join("");
+filters.addEventListener("click",e=>{const b=e.target.closest("button");if(b)render(b.dataset.cat)});
+render("all");
+
+const ORGS=[
+ ["RobEn-AAST","Robotics club at AAST: ROVs, UAVs and autonomous cars"],
+ ["Flex-Language","Flex, the language, its compiler, docs and editor tools"],
+ ["asksyntheia","Syntheia, legal AI. Research and MCP plugins"],
+ ["Qayedny","Time-for-services community app"],
+ ["Mokbel-eg","Mokbel, our AAST Rally startup"],
+ ["gaamed-org","GAAMED"],
+ ["Project-Graphite","Project Graphite"],
+ ["note-thread-ai","Note Thread AI"]
+];
+document.getElementById("orgList").innerHTML=ORGS.map(([o,d])=>`<a class="org" href="${GH}${o}"><img src="${GH}${o}.png?size=96" alt="" width="48" height="48" loading="lazy"><div><b>${pretty(o)}</b><span>${d}</span></div></a>`).join("");
+
+const CORE=["Python","C++","PyTorch","OpenCV","FastAPI","LangChain","PostgreSQL","pgvector","Docker","Linux","Qt","HuggingFace Transformers"];
+const MORE=["C","TypeScript","Dart","SQL","x86 Assembly","VHDL","TensorFlow","YOLO","Scikit-learn","Haystack","OpenAI API","DocTR","Flutter","React","Django","Redis","MongoDB","ElasticSearch","Kafka","Kubernetes","AWS","Google Cloud","GitHub Actions","Locust"];
+document.getElementById("stackList").innerHTML=CORE.map(s=>`<li class="core">${s}</li>`).join("")+MORE.map(s=>`<li>${s}</li>`).join("");
+
+// nav background after scrolling
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
+
+// dot-matrix name behind the portrait; cells near the pointer light up
+(()=>{
+  const cv=document.getElementById("matrix"),ctx=cv.getContext("2d");
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,cell,cells=[],mx=-1e4,my=-1e4,raf;
+  function build(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    cell=Math.max(9,Math.round(W/150));
+    const cols=Math.floor(W/cell),rows=Math.floor(H/cell);
+    const o=document.createElement("canvas");o.width=cols;o.height=rows;const g=o.getContext("2d");
+    const word=W<700?"MHF":"MAHMOUD";
+    let fs=rows*.62;g.font=`900 ${fs}px "Big Shoulders Display", Impact, sans-serif`;
+    const tw=g.measureText(word).width;if(tw>cols*.96){fs*=cols*.96/tw;g.font=`900 ${fs}px "Big Shoulders Display", Impact, sans-serif`}
+    g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(word,cols/2,rows*(W<700?.32:.42));
+    const d=g.getImageData(0,0,cols,rows).data;cells=[];
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const a=d[(y*cols+x)*4+3];cells.push([x*cell,y*cell,a>110,Math.random()])}
+    draw(0);
+  }
+  function draw(t){
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+    const s=cell-2;
+    for(const [x,y,on,r] of cells){
+      const dx=x-mx,dy=y-my,near=Math.max(0,1-Math.hypot(dx,dy)/(cell*14));
+      if(on){
+        const flick=still?0:.12*Math.sin(t/700+r*40);
+        ctx.fillStyle=`rgba(242,51,58,${Math.min(1,.62+flick+near*.4)})`;
+      }else{
+        const v=.06+near*.28;
+        ctx.fillStyle=near>0?`rgba(242,51,58,${v})`:"rgba(90,12,16,.35)";
+      }
+      ctx.fillRect(x+1,y+1,s,s);
+    }
+  }
+  function loop(t){draw(t);raf=requestAnimationFrame(loop)}
+  document.fonts.ready.then(()=>{build();if(!still)raf=requestAnimationFrame(loop)});
+  addEventListener("resize",()=>{clearTimeout(build.t);build.t=setTimeout(build,150)});
+  const hero=cv.parentElement;
+  hero.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;if(still)draw(0)});
+  hero.addEventListener("pointerleave",()=>{mx=my=-1e4;if(still)draw(0)});
+  new IntersectionObserver(([e])=>{if(still)return;if(e.isIntersecting){if(!raf)raf=requestAnimationFrame(loop)}else{cancelAnimationFrame(raf);raf=0}}).observe(cv);
+})();
+</script>
+</body>
+</html>
