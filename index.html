@@ -113,16 +113,25 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}
 
 /* research */
 .research{background:var(--red);color:#000}
+.research .head{margin-bottom:28px}
 .research .head h2{color:#000}
-.paper{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,80px);align-items:start}
-.paper h3{font:900 clamp(40px,6vw,84px)/.9 var(--display);text-transform:uppercase;margin:0 0 18px}
-.paper p{max-width:56ch;margin:0 0 14px}
-.big{font:900 clamp(110px,18vw,240px)/.8 var(--display);margin:0}
-.big + p{font-weight:600}
+.paper{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.paper .venue{font:500 14px/1 var(--mono);margin:0 0 14px}
+.paper h3{font:900 clamp(40px,5vw,76px)/.92 var(--display);text-transform:uppercase;margin:0 0 14px}
+.paper .sub{font-weight:600;font-size:18px;line-height:1.4;margin:0 0 18px;max-width:40ch}
+.paper p{max-width:58ch;margin:0 0 14px}
 .research .btn{background:#000;border-color:#000;color:var(--bone)}
 .research .btn:hover{background:transparent;color:#000}
 .research .btn.ghost{background:transparent;color:#000;border-color:#000}
 .research .btn.ghost:hover{background:#000;color:var(--bone)}
+.result{background:#000;color:var(--bone);padding:clamp(24px,3vw,40px);box-shadow:12px 12px 0 var(--red-deep)}
+.result .big{font:900 clamp(96px,11vw,160px)/.8 var(--display);color:var(--red);margin:0}
+.result .what{font:700 26px/1.05 var(--display);text-transform:uppercase;margin:12px 0 28px}
+.bars{display:grid;gap:14px;margin:0 0 22px}
+.bar{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:12px;font:500 13px var(--mono);color:var(--ash)}
+.bar i{display:block;height:16px;background:var(--bone)}
+.bar.nv i{width:5.9%;min-width:8px;background:var(--red)}
+.result .foot{font-size:14px;color:var(--ash);margin:0;max-width:none}
 @media (max-width:860px){.paper{grid-template-columns:1fr}}
 
 /* story: a git log */
@@ -235,9 +244,9 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}
 @media (prefers-reduced-motion:reduce){.how *{animation:none!important}.v2{opacity:0}.pk{opacity:0}}
 /* cv viewer */
 .cvwrap{display:grid;grid-template-columns:minmax(0,640px) minmax(260px,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.paper{display:block;background:#fff;padding:0;box-shadow:0 0 0 1px var(--line),18px 18px 0 var(--red-deep);transition:transform .2s,box-shadow .2s}
-.paper:hover{transform:translate(-4px,-4px);box-shadow:0 0 0 1px var(--red),22px 22px 0 var(--red)}
-.paper img{width:100%;height:auto}
+.cvpaper{display:block;background:#fff;padding:0;box-shadow:0 0 0 1px var(--line),18px 18px 0 var(--red-deep);transition:transform .2s,box-shadow .2s}
+.cvpaper:hover{transform:translate(-4px,-4px);box-shadow:0 0 0 1px var(--red),22px 22px 0 var(--red)}
+.cvpaper img{width:100%;height:auto}
 .cvside{position:sticky;top:96px}
 .cvname{font:500 16px var(--mono);margin:0}
 .cvmeta{color:var(--ash);font-size:14px;margin:4px 0 22px}
@@ -246,7 +255,7 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}
 .cvfacts li{padding:14px 0;border-bottom:1px solid var(--line);color:#cfc6c1;font-size:15px}
 .cvfacts b{display:block;font:700 20px/1.1 var(--display);text-transform:uppercase;color:var(--bone);margin-bottom:4px}
 .cvfacts a{color:#cfc6c1}
-@media (max-width:860px){.cvwrap{grid-template-columns:1fr}.cvside{position:static}.paper{box-shadow:0 0 0 1px var(--line),10px 10px 0 var(--red-deep)}}
+@media (max-width:860px){.cvwrap{grid-template-columns:1fr}.cvside{position:static}.cvpaper{box-shadow:0 0 0 1px var(--line),10px 10px 0 var(--red-deep)}}
 footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -309,17 +318,23 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
   <div class="head"><h2>Research</h2></div>
   <div class="paper">
     <div>
+      <p class="venue">arXiv, July 2026. First author.</p>
       <h3>Inject or Navigate?</h3>
-      <p><strong>Token-Efficient Retrieval for LLM Analysis of Transactional Legal Documents.</strong> First author, with the Syntheia engineering team. Published on arXiv, July 2026.</p>
-      <p>Instead of switching to a cheaper model, we changed how a contract is sliced before the model ever sees it. Letting the model navigate a clause-level index gets answers close to full-context quality while sending a fraction of the input.</p>
-      <div class="cta" style="margin-top:24px">
+      <p class="sub">Token-Efficient Retrieval for LLM Analysis of Transactional Legal Documents</p>
+      <p>Written with the Syntheia engineering team. Instead of switching to a cheaper model, we changed how a contract is sliced before the model ever sees it. Letting the model navigate a clause-level index gets answers close to full-context quality while sending a fraction of the input.</p>
+      <div class="cta" style="margin-top:26px">
         <a class="btn" href="https://arxiv.org/abs/2607.05764">Read on arXiv</a>
         <a class="btn ghost" href="https://github.com/asksyntheia/inject-or-navigate">Dataset and harness</a>
       </div>
     </div>
-    <div>
+    <div class="result" role="img" aria-label="Navigate sends about one seventeenth of the input tokens that Inject sends">
       <p class="big">17×</p>
-      <p>fewer input tokens for near full-context answers.</p>
+      <p class="what">fewer input tokens</p>
+      <div class="bars" aria-hidden="true">
+        <div class="bar"><span>Inject</span><i></i></div>
+        <div class="bar nv"><span>Navigate</span><i></i></div>
+      </div>
+      <p class="foot">Input sent to the model per question, with answers near full-context quality.</p>
     </div>
   </div>
 </section>
@@ -503,7 +518,7 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
     <p>One page: experience, education, projects and skills. Read it here or take the PDF with you.</p>
   </div>
   <div class="cvwrap">
-    <a class="paper" href="Mahmoud_Hany_CV.pdf" target="_blank" rel="noopener" aria-label="Open my CV as a PDF in a new tab">
+    <a class="cvpaper" href="Mahmoud_Hany_CV.pdf" target="_blank" rel="noopener" aria-label="Open my CV as a PDF in a new tab">
       <img src="cv-page.png" width="1241" height="1754" loading="lazy" alt="My CV: Mahmoud Hany, software engineer. Experience at Syntheia, NeQabty and KORA STATS, a B.Sc. in Computer Engineering from AAST, the dooGL Python package and my technical skills.">
     </a>
     <div class="cvside">
@@ -548,41 +563,41 @@ const P=[
  ["Flex","Flex-Language","lang","Python","A programming language you can write in Franco Arabic, English or C style, with AI that explains your errors. VS Code extension and online compiler included.",1],
  ["inject-or-navigate","asksyntheia","ai","Python","Dataset and evaluation harness for my arXiv paper on token-efficient retrieval over legal documents.",1],
  ["Advanced-Football-Match-Analysis-System",ME,"cv","Python","Automated football match analysis: detection, tracking and event insight from match footage."],
+ ["AI-Assistants-for-Egyptian-Syndicates",ME,"ai","Python","AI assistants for Egypt's professional syndicates, including the engineers' syndicate."],
  ["Football-Match-Camera-Position-Estimation-Tool",ME,"desktop","C++","Qt app that maps broadcast match footage onto a 2D view of the pitch by estimating camera position."],
  ["Egyptian-Arabic-CV-Generator-Assistant",ME,"ai","Python","Answer questions out loud and get a professional CV written in Arabic, made for Egyptian job seekers."],
- ["AI-Assistants-for-Egyptian-Syndicates",ME,"ai","Python","AI assistants for Egypt's professional syndicates, including the engineers' syndicate."],
+ ["vscode_extension","Flex-Language","lang","TypeScript","The Visual Studio Code extension for writing Flex, used by 10,000+ people."],
  ["dooGL-Python-Package",ME,"lang","Python","An OpenGL graphics library for 2D and 3D shapes in Python. pip install dooGL."],
- ["Qayedny",ME,"apps","Dart","Flutter app for a community that swaps services using time as the currency instead of money."],
- ["Energy-Efficiency-Prediction-System",ME,"ai","HTML","Machine learning that predicts the heating load a building needs."],
- ["AI-Powered-Restaurant-Finder",ME,"ai","Python","A restaurant assistant web app built on retrieval-augmented OpenAI responses."],
+ ["RedSight","RobEn-AAST","robotics","TypeScript","Marswalk decision-support planner for Gale crater, built at NASA Space Apps 2026 Cairo."],
+ ["shell_controller_2025","RobEn-AAST","robotics","Python","Autonomous car in ROS and CARLA for the Shell competition, from reinforcement learning to classic PID."],
+ ["Word-Detection-Sentence-Gen-with-YOLOv8-Stable-Diffusion",ME,"cv","Python","Detects objects with YOLOv8, writes a sentence about them and illustrates it with Stable Diffusion."],
  ["Arabic-Specialized-Assistant-Website",ME,"ai","HTML","Arabic AI assistant on the web, built with FastAPI and the OpenAI API."],
+ ["AI-Powered-Restaurant-Finder",ME,"ai","Python","A restaurant assistant web app built on retrieval-augmented OpenAI responses."],
+ ["Qayedny",ME,"apps","Dart","Flutter app for a community that swaps services using time as the currency instead of money."],
  ["YOLOv8-Based-Thermometer-and-Human-Detection",ME,"cv","Jupyter","Real-time YOLOv8 detection of thermometers, used thermometers and people."],
  ["Live-Football-Analysis",ME,"cv","Jupyter","YOLOv5 detection of players, referees and the ball in match video."],
- ["Word-Detection-Sentence-Gen-with-YOLOv8-Stable-Diffusion",ME,"cv","Python","Detects objects with YOLOv8, writes a sentence about them and illustrates it with Stable Diffusion."],
- ["Virtual-Mouse-Control",ME,"cv","Python","Control your cursor with hand gestures using MediaPipe and OpenCV."],
- ["Perspective-Transformation-using-Deep-Learning",ME,"cv","Jupyter","A deep learning model that warps an input image to a target perspective."],
+ ["AUVSI-SUAS-Communication-system","RobEn-AAST","robotics","Python","Moves data between the UAV and the image recognition system for the AUVSI SUAS competition."],
+ ["AI-UAVC","RobEn-AAST","robotics","C","RobEn's AI work for the Egypt Unmanned Aerial Vehicle Challenge."],
+ ["Assembly-Language-Processing-System",ME,"systems","C","Processes, assembles and links assembly language programs."],
  ["Image-Encryption-and-Signature",ME,"systems","Python","Image encryption with AES-128 in ECB, CBC, CFB and OFB modes, plus RSA digital signatures."],
  ["Video-Streaming-System-with-Multi-Client-Support",ME,"systems","Python","Real-time video streaming to many clients with threads and sockets."],
- ["Assembly-Language-Processing-System",ME,"systems","C","Processes, assembles and links assembly language programs."],
- ["Multi-threaded-Restaurant-Simulation",ME,"systems","C","A restaurant simulated with POSIX threads, mutexes and semaphores."],
+ ["Perspective-Transformation-using-Deep-Learning",ME,"cv","Jupyter","A deep learning model that warps an input image to a target perspective."],
+ ["Energy-Efficiency-Prediction-System",ME,"ai","HTML","Machine learning that predicts the heating load a building needs."],
  ["Data-Engineering",ME,"ai","Jupyter","An ETL project that extracts, transforms and loads data from several sources."],
  ["NetVision-Desktop-Client",ME,"desktop","CMake","A Qt desktop client that combines networking with image processing."],
  ["Web-Server-App-with-Qt-Pistache",ME,"desktop","C++","A Qt GUI running a local Pistache HTTP server."],
- ["VLC-Video-Player",ME,"desktop","C++","A lightweight cross-platform video player built with Qt and libVLC."],
- ["ProcessDB-Manager",ME,"desktop","C++","Qt desktop app combining SQLite management with running external processes."],
- ["Plant-Disease-Detection",ME,"cv","Jupyter","A CNN that spots 38 plant diseases from leaf photos with 97% accuracy, built during my Sync Intern's AI internship."],
- ["Digit-Recognization",ME,"cv","Jupyter","A convolutional network that reads handwritten digits from MNIST with 99% accuracy."],
  ["3D-Car-Battle-Arena-Game",ME,"apps","Python","A 3D multiplayer car battle game in Python, OpenGL and Pygame."],
- ["Space-Shooter-Game",ME,"apps","Python","A 2D Pygame space shooter with enemies and power-ups."],
- ["Polynomial-Root-Finding-Program",ME,"systems","C","Finds the roots of polynomials, written in C."],
- ["Car-parking-system",ME,"systems","VHDL","A college parking system in VHDL with ultrasonic sensors, tickets and fire safety."],
- ["Bo2loz","RobEn-AAST","robotics","Python","The RobEn AI team's home-made Discord bot."],
- ["AI-UAVC","RobEn-AAST","robotics","C","RobEn's AI work for the Egypt Unmanned Aerial Vehicle Challenge."],
- ["AUVSI-SUAS-Communication-system","RobEn-AAST","robotics","Python","Moves data between the UAV and the image recognition system for the AUVSI SUAS competition."],
- ["shell_controller_2025","RobEn-AAST","robotics","Python","Autonomous car in ROS and CARLA for the Shell competition, from reinforcement learning to classic PID."],
- ["RedSight","RobEn-AAST","robotics","TypeScript","Marswalk decision-support planner for Gale crater, built at NASA Space Apps 2026 Cairo."],
+ ["Virtual-Mouse-Control",ME,"cv","Python","Control your cursor with hand gestures using MediaPipe and OpenCV."],
+ ["Multi-threaded-Restaurant-Simulation",ME,"systems","C","A restaurant simulated with POSIX threads, mutexes and semaphores."],
+ ["Plant-Disease-Detection",ME,"cv","Jupyter","A CNN that spots 38 plant diseases from leaf photos with 97% accuracy, built during my Sync Intern's AI internship."],
+ ["ProcessDB-Manager",ME,"desktop","C++","Qt desktop app combining SQLite management with running external processes."],
+ ["VLC-Video-Player",ME,"desktop","C++","A lightweight cross-platform video player built with Qt and libVLC."],
+ ["Digit-Recognization",ME,"cv","Jupyter","A convolutional network that reads handwritten digits from MNIST with 99% accuracy."],
  ["3-cameras-GUI",ME,"robotics","Python","Tkinter and OpenCV interface that lets RobEn's ROV pilot see and switch three cameras."],
- ["vscode_extension","Flex-Language","lang","TypeScript","The Visual Studio Code extension for writing Flex, used by 10,000+ people."]
+ ["Car-parking-system",ME,"systems","VHDL","A college parking system in VHDL with ultrasonic sensors, tickets and fire safety."],
+ ["Polynomial-Root-Finding-Program",ME,"systems","C","Finds the roots of polynomials, written in C."],
+ ["Space-Shooter-Game",ME,"apps","Python","A 2D Pygame space shooter with enemies and power-ups."],
+ ["Bo2loz","RobEn-AAST","robotics","Python","The RobEn AI team's home-made Discord bot."]
 ];
 const CATS=[["all","All"],["ai","AI & NLP"],["cv","Computer vision"],["lang","Languages & packages"],["robotics","Robotics"],["desktop","Qt desktop"],["systems","Systems"],["apps","Apps & games"]];
 const pretty=s=>s.replace(/[-_]/g," ");
