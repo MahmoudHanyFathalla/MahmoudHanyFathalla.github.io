@@ -233,6 +233,20 @@ section{padding:clamp(72px,10vw,140px) var(--pad)}
 @keyframes pc{0%,100%{transform:translate(120px,150px)}50%{transform:translate(170px,180px)}}
 @keyframes pc2{0%,100%{transform:translate(355px,150px)}50%{transform:translate(420px,185px)}}
 @media (prefers-reduced-motion:reduce){.how *{animation:none!important}.v2{opacity:0}.pk{opacity:0}}
+/* cv viewer */
+.cvwrap{display:grid;grid-template-columns:minmax(0,640px) minmax(260px,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.paper{display:block;background:#fff;padding:0;box-shadow:0 0 0 1px var(--line),18px 18px 0 var(--red-deep);transition:transform .2s,box-shadow .2s}
+.paper:hover{transform:translate(-4px,-4px);box-shadow:0 0 0 1px var(--red),22px 22px 0 var(--red)}
+.paper img{width:100%;height:auto}
+.cvside{position:sticky;top:96px}
+.cvname{font:500 16px var(--mono);margin:0}
+.cvmeta{color:var(--ash);font-size:14px;margin:4px 0 22px}
+.cvbtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.cvfacts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cvfacts li{padding:14px 0;border-bottom:1px solid var(--line);color:#cfc6c1;font-size:15px}
+.cvfacts b{display:block;font:700 20px/1.1 var(--display);text-transform:uppercase;color:var(--bone);margin-bottom:4px}
+.cvfacts a{color:#cfc6c1}
+@media (max-width:860px){.cvwrap{grid-template-columns:1fr}.cvside{position:static}.paper{box-shadow:0 0 0 1px var(--line),10px 10px 0 var(--red-deep)}}
 footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -247,7 +261,7 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
     <li><a href="#story">Story</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#orgs">Organizations</a></li>
-    <li><a href="Mahmoud_Hany_CV.pdf" download>CV</a></li>
+    <li><a href="#cv">CV</a></li>
   </ul>
   <a class="btn" href="#contact">Get in touch</a>
 </nav>
@@ -262,7 +276,7 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
     <p class="lede">I build the systems that turn messy documents, video and speech into something AI can use: legal retrieval at Syntheia, Arabic chatbots for 50,000+ users, football vision, and a programming language you can write in Franco Arabic.</p>
     <div class="cta">
       <a class="btn" href="#work">See my work</a>
-      <a class="btn ghost" href="Mahmoud_Hany_CV.pdf" download>Download CV</a>
+      <a class="btn ghost" href="#cv">View CV</a>
     </div>
     <ul class="quick" aria-label="Contact">
       <li><a href="mailto:mahmoudhanyfathalla@gmail.com">Gmail</a></li>
@@ -483,6 +497,32 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
   </div>
 </section>
 
+<section id="cv" class="cvsec">
+  <div class="head">
+    <h2>My CV</h2>
+    <p>One page: experience, education, projects and skills. Read it here or take the PDF with you.</p>
+  </div>
+  <div class="cvwrap">
+    <a class="paper" href="Mahmoud_Hany_CV.pdf" target="_blank" rel="noopener" aria-label="Open my CV as a PDF in a new tab">
+      <img src="cv-page.png" width="1241" height="1754" loading="lazy" alt="My CV: Mahmoud Hany, software engineer. Experience at Syntheia, NeQabty and KORA STATS, a B.Sc. in Computer Engineering from AAST, the dooGL Python package and my technical skills.">
+    </a>
+    <div class="cvside">
+      <p class="cvname">Mahmoud_Hany_CV.pdf</p>
+      <p class="cvmeta">PDF, 1 page, 105 KB</p>
+      <div class="cvbtns">
+        <a class="btn" href="Mahmoud_Hany_CV.pdf" download>Download CV</a>
+        <a class="btn ghost" href="Mahmoud_Hany_CV.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      </div>
+      <ul class="cvfacts">
+        <li><b>Now</b>Software engineer at Syntheia</li>
+        <li><b>Before</b>AI engineer at NeQabty, computer vision intern at KORA STATS</li>
+        <li><b>Education</b>B.Sc. Computer Engineering, AAST, 2020 – 2025</li>
+        <li><b>Contact</b><a href="mailto:mahmoudhanyfathalla@gmail.com">mahmoudhanyfathalla@gmail.com</a><br><a href="tel:+201027970502">+20 102 797 0502</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <h2>Let's build<br>something<span>.</span></h2>
   <ul class="links">
@@ -490,7 +530,7 @@ footer{padding:28px var(--pad);color:var(--ash);font-size:14px;display:flex;just
     <li><a href="tel:+201027970502"><b>Phone</b><span>+20 102 797 0502</span></a></li>
     <li><a href="https://www.linkedin.com/in/mahmoud-hany-fathalla-6b1690219/"><b>LinkedIn</b><span>mahmoud-hany-fathalla</span></a></li>
     <li><a href="https://github.com/MahmoudHanyFathalla"><b>GitHub</b><span>MahmoudHanyFathalla</span></a></li>
-    <li><a href="Mahmoud_Hany_CV.pdf" download><b>CV</b><span>Download PDF</span></a></li>
+    <li><a href="#cv"><b>CV</b><span>View or download</span></a></li>
     <li><a href="https://www.instagram.com/mahmoud_hany_tms/"><b>Instagram</b><span>@mahmoud_hany_tms</span></a></li>
   </ul>
 </section>
@@ -531,6 +571,8 @@ const P=[
  ["Web-Server-App-with-Qt-Pistache",ME,"desktop","C++","A Qt GUI running a local Pistache HTTP server."],
  ["VLC-Video-Player",ME,"desktop","C++","A lightweight cross-platform video player built with Qt and libVLC."],
  ["ProcessDB-Manager",ME,"desktop","C++","Qt desktop app combining SQLite management with running external processes."],
+ ["Plant-Disease-Detection",ME,"cv","Jupyter","A CNN that spots 38 plant diseases from leaf photos with 97% accuracy, built during my Sync Intern's AI internship."],
+ ["Digit-Recognization",ME,"cv","Jupyter","A convolutional network that reads handwritten digits from MNIST with 99% accuracy."],
  ["3D-Car-Battle-Arena-Game",ME,"apps","Python","A 3D multiplayer car battle game in Python, OpenGL and Pygame."],
  ["Space-Shooter-Game",ME,"apps","Python","A 2D Pygame space shooter with enemies and power-ups."],
  ["Polynomial-Root-Finding-Program",ME,"systems","C","Finds the roots of polynomials, written in C."],
@@ -544,7 +586,7 @@ const P=[
  ["vscode_extension","Flex-Language","lang","TypeScript","The Visual Studio Code extension for writing Flex, used by 10,000+ people."]
 ];
 const CATS=[["all","All"],["ai","AI & NLP"],["cv","Computer vision"],["lang","Languages & packages"],["robotics","Robotics"],["desktop","Qt desktop"],["systems","Systems"],["apps","Apps & games"]];
-const pretty=s=>s.replace(/-/g," ");
+const pretty=s=>s.replace(/[-_]/g," ");
 const grid=document.getElementById("grid"),filters=document.getElementById("filters"),count=document.getElementById("count");
 function render(cat){
   const list=P.filter(p=>cat==="all"||p[2]===cat);
